@@ -1,12 +1,19 @@
 services:
   dev:
-    build: .
+    build:
+      context: .
+      args:
+        USER_UID: ${USER_UID}
+        USER_GID: ${USER_GID}
     command: sleep infinity
     environment:
       HTTPS_PROXY: http://squid:3128
       https_proxy: http://squid:3128
     networks:
       - restricted
+    volumes:
+      - agent-codex-data:/home/agent/.codex
+      - ../workspace:/mnt/workspace
 
   squid:
     image: ubuntu/squid:latest
@@ -26,3 +33,6 @@ networks:
 
   outbound:
     driver: bridge
+
+volumes:
+  agent-codex-data:
