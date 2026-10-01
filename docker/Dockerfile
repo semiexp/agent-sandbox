@@ -33,5 +33,8 @@ RUN echo "export PATH=\$PNPM_HOME:\$PATH" >> /home/agent/.bashrc
 RUN bash -c "source /usr/local/emsdk/emsdk_env.sh && pnpm config set --location global minimumReleaseAge 10080 && pnpm install -g @openai/codex>=0.153.0"
 RUN mkdir -p /home/agent/.codex
 
+# rustfmt
+RUN rustup component add rustfmt
+
 ENV CARGO_HOME=/home/agent/.cargo
 RUN mkdir -p $CARGO_HOME
