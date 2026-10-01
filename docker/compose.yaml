@@ -41,7 +41,10 @@ services:
       - cargo-data:/home/agent/.cargo
       - ../workspace:/mnt/workspace
   squid:
-    image: ubuntu/squid:latest
+    image: ubuntu/squid:6.6-24.04_edge
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
     volumes:
       - ./squid.conf:/etc/squid/squid.conf:ro
     networks:
@@ -54,10 +57,10 @@ networks:
     driver: bridge
     driver_opts:
       com.docker.network.bridge.gateway_mode_ipv4: isolated
-      com.docker.network.bridge.gateway_mode_ipv6: isolated
 
   outbound:
     driver: bridge
+    enable_ipv6: false
 
 volumes:
   agent-codex-data:
