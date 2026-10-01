@@ -32,3 +32,6 @@ RUN echo "export PATH=\$PNPM_HOME:\$PATH" >> /home/agent/.bashrc
 
 RUN bash -c "source /usr/local/emsdk/emsdk_env.sh && pnpm config set --location global minimumReleaseAge 10080 && pnpm install -g @openai/codex"
 RUN mkdir -p /home/agent/.codex
+
+ENV CARGO_HOME=/home/agent/.cargo
+RUN mkdir -p $CARGO_HOME

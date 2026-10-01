@@ -13,8 +13,33 @@ services:
       - restricted
     volumes:
       - agent-codex-data:/home/agent/.codex
+      - cargo-data:/home/agent/.cargo
       - ../workspace:/mnt/workspace
 
+  fetch:
+    profiles: ["fetch"]
+    build:
+      context: .
+      args:
+        USER_UID: ${USER_UID}
+        USER_GID: ${USER_GID}
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        for d in */; do
+          if [ -f "$$d/Cargo.toml" ]; then
+            echo "Fetching $$d"
+            cargo fetch --manifest-path "$$d/Cargo.toml"
+          fi
+        done
+    working_dir: /mnt/workspace
+    networks:
+      - outbound
+    volumes:
+      - cargo-data:/home/agent/.cargo
+      - ../workspace:/mnt/workspace
   squid:
     image: ubuntu/squid:latest
     volumes:
@@ -36,3 +61,4 @@ networks:
 
 volumes:
   agent-codex-data:
+  cargo-data:
